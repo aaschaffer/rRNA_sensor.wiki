@@ -94,7 +94,8 @@ this release will be 16S_senor 0.1, We can make a new release from
    $ cd 16S_sensor
    $ git checkout develop # only necessary if you're not already on develop
    $ git checkout -b release-0.1 develop
-     # change version number to 0.1 in the README and at the top of 16S_sensor_script
+     # change version number to 0.1 at two places in the README (search for 'version'
+     # and for 'Final output saved') and at the top of 16S_sensor_script
    $ git commit -a -m "Version number bumped to 0.1"
      # do and commit any other work needed to test/stabilize the release.
 ```
@@ -127,7 +128,8 @@ release branch.
 ```bash 
    $ cd 16S_sensor
    $ git checkout -b hotfix-0.04 master                 
-      # change version number to 0.04 in the README and at the top of 16S_sensor_script
+     # change version number to 0.04 at two places in the README (search for 'version'
+     # and for 'Final output saved') and at the top of 16S_sensor_script
    $ git commit -a -m "Version number bumped to 0.04"
 ```
 
@@ -174,7 +176,7 @@ We make a *release branch* off `develop` when we're making a release.
 A release branch:
  * comes from `develop`
  * is named `release-<version>`, such as `release-1.2`
- * first commit on the hotfix branch consists of bumping version/date/copyright
+ * first commit on the hotfix branch consists of bumping version/date
  * is merged to `master` when you're done, and that new commit gets
    tagged as a release
  * is then merged back to `develop` too
