@@ -1,16 +1,16 @@
 # **initial checkout**
 
-To clone a 16S_sensor repository for the first time, and get it set up:
+To clone a rRNA_sensor repository for the first time, and get it set up:
 
 ```bash
-   $ git clone https://github.com/aaschaffer/16S_sensor.git
+   $ git clone https://github.com/aaschaffer/rRNA_sensor.git
 ```
 
 You're set up on the stable master branch. To do any development, you need to work on the `develop` branch, generally by creating and merging feature branches.
 
 To switch to develop branches:
 ```bash
-   $ cd 16S_sensor
+   $ cd rRNA_sensor
    $ git checkout develop
 ```   
 
@@ -18,7 +18,7 @@ For information about our git workflow, read on.
 
 # **git workflow**
 
-16S_sensor uses the popular git workflow that's often just called
+rRNA_sensor uses the popular git workflow that's often just called
 "git flow". Go read the [2010 blog post by Vincent
 Driessen](http://nvie.com/posts/a-successful-git-branching-model/)
 that describes it. But we use it with the difference that 
@@ -85,21 +85,21 @@ stabilize. When everything is ready, you merge to `master` and tag
 that commit with the version number; then you also merge back to
 `develop`, and delete the release branch.
 
-For example, here's the git flow for a 16S_sensor release.
-Suppose 16S_sensor is currently at version 0.03 and suppose we decide 
+For example, here's the git flow for a rRNA_sensor release.
+Suppose rRNA_sensor is currently at version 0.03 and suppose we decide 
 this release will be 16S_senor 0.1, We can make a new release from
-16S_sensor's `develop` branch:
+rRNA_sensor's `develop` branch:
 
 ```bash 
-   $ cd 16S_sensor
+   $ cd rRNA_sensor
    $ git checkout develop # only necessary if you're not already on develop
    $ git checkout -b release-0.1 develop
      # change version number to 0.1 at two places in the README (search for 'version'
-     # and for 'Final output saved') and at the top of 16S_sensor_script
+     # and for 'Final output saved') and at the top of rRNA_sensor_script
    $ git commit -a -m "Version number bumped to 0.1"
      # do and commit any other work needed to test/stabilize the release.
 ```
-When you're finished merge the 16S_sensor release branch as follows:
+When you're finished merge the rRNA_sensor release branch as follows:
 
 ```bash 
    $ git checkout master
@@ -120,16 +120,16 @@ ________________________________________________________________
 If you need to fix a critical bug and make a new release immediately,
 you create a `hotfix` release with an updated version number, and the
 hotfix release is named accordingly: for example, if we screwed up
-16S_sensor, `hotfix-0.04` is the updated 0.04 release.
+rRNA_sensor, `hotfix-0.04` is the updated 0.04 release.
 
 A hotfix branch comes off `master`, but otherwise is much like a
 release branch.
 
 ```bash 
-   $ cd 16S_sensor
+   $ cd rRNA_sensor
    $ git checkout -b hotfix-0.04 master                 
      # change version number to 0.04 at two places in the README (search for 'version'
-     # and for 'Final output saved') and at the top of 16S_sensor_script
+     # and for 'Final output saved') and at the top of rRNA_sensor_script
    $ git commit -a -m "Version number bumped to 0.04"
 ```
 
@@ -151,7 +151,7 @@ ________________________________________________________________
 ________________________________________________________________
 ## **Summary of main principles**
 
-There are two long-lived 16S_sensor branches: `origin/master`, and `origin/develop`. All other branches
+There are two long-lived rRNA_sensor branches: `origin/master`, and `origin/develop`. All other branches
 have limited lifetimes.
 
 `master` is stable.  Every commit object on `master` is a tagged
@@ -160,7 +160,7 @@ release, and vice versa.
 `develop` is for ongoing development destined to be in the next
 release. `develop` should be in a _close-to-release_ state. Another
 package (e.g. Ribosensor) may need to create a release of a downstream
-dependency (e.g. 16S_sensor) at short notice. Therefore, commit objects on
+dependency (e.g. rRNA_sensor) at short notice. Therefore, commit objects on
 `develop` are either small features in a single commit, or a merge of
 a finished feature branch.
 
