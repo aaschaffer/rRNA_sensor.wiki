@@ -94,7 +94,7 @@ rRNA_sensor's `develop` branch:
    $ cd rRNA_sensor
    $ git checkout develop # only necessary if you're not already on develop
    $ git checkout -b release-0.1 develop
-     # change version number to 0.1 at two places in the README (search for 'version'
+     # change version number to 0.1 at three places in the README (search for 'version'
      # and for 'Final output saved') and at the top of rRNA_sensor_script
    $ git commit -a -m "Version number bumped to 0.1"
      # do and commit any other work needed to test/stabilize the release.
@@ -128,7 +128,7 @@ release branch.
 ```bash 
    $ cd rRNA_sensor
    $ git checkout -b hotfix-0.04 master                 
-     # change version number to 0.04 at two places in the README (search for 'version'
+     # change version number to 0.04 at three places in the README (search for 'version'
      # and for 'Final output saved') and at the top of rRNA_sensor_script
    $ git commit -a -m "Version number bumped to 0.04"
 ```
